@@ -349,6 +349,14 @@ contains
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
     ! for single column, the target point might not be a point where the ice/ocn mask is > 0
+    ! Export the global grid sizes first: the mediator reads them for every component,
+    ! including a single column that is not a valid point for this component
+    ! (the early return below), where they were previously never set.
+    call dshr_state_SetScalar(dble(nx_global), flds_scalar_index_nx, exportState, flds_scalar_name, flds_scalar_num, rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+    call dshr_state_SetScalar(dble(ny_global), flds_scalar_index_ny, exportState, flds_scalar_name, flds_scalar_num, rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+
     if (size(model_frac) == 1 .and. model_frac(1) == 0._r8) then
        valid_ice = .false.
        call ESMF_StateGet(exportState, itemCount=fieldCount, rc=rc)
@@ -394,10 +402,6 @@ contains
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
     ! Add scalars to export state
-    call dshr_state_SetScalar(dble(nx_global), flds_scalar_index_nx, exportState, flds_scalar_name, flds_scalar_num, rc)
-    if (ChkErr(rc,__LINE__,u_FILE_u)) return
-    call dshr_state_SetScalar(dble(ny_global), flds_scalar_index_ny, exportState, flds_scalar_name, flds_scalar_num, rc)
-    if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
    end subroutine InitializeRealize
 
