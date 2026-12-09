@@ -348,7 +348,13 @@ contains
          subname//':diceImport', .false., rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
-    ! for single column, the target point might not be a point where the ice/ocn mask is > 0
+    ! Add scalars to export state before any returns.
+    call dshr_state_SetScalar(dble(nx_global), flds_scalar_index_nx, exportState, flds_scalar_name, flds_scalar_num, rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+    call dshr_state_SetScalar(dble(ny_global), flds_scalar_index_ny, exportState, flds_scalar_name, flds_scalar_num, rc)
+    if (ChkErr(rc,__LINE__,u_FILE_u)) return
+
+    ! Single column mode will return here if the target is not a valid ice point.
     if (size(model_frac) == 1 .and. model_frac(1) == 0._r8) then
        valid_ice = .false.
        call ESMF_StateGet(exportState, itemCount=fieldCount, rc=rc)
@@ -391,12 +397,6 @@ contains
 
     ! Run dice
     call dice_comp_run(gcomp, importState, exportState, current_ymd, current_tod, cosarg, restart_write=.false., rc=rc)
-    if (ChkErr(rc,__LINE__,u_FILE_u)) return
-
-    ! Add scalars to export state
-    call dshr_state_SetScalar(dble(nx_global), flds_scalar_index_nx, exportState, flds_scalar_name, flds_scalar_num, rc)
-    if (ChkErr(rc,__LINE__,u_FILE_u)) return
-    call dshr_state_SetScalar(dble(ny_global), flds_scalar_index_ny, exportState, flds_scalar_name, flds_scalar_num, rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
    end subroutine InitializeRealize
