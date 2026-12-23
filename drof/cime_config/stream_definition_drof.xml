@@ -633,6 +633,40 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
+  <!-- CFORCE has not been released yet. The files are read from the directory of its -->
+  <!-- developers until they are staged under DIN_LOC_ROOT. -->
+  <stream_entry name="rof.cforce">
+    <stream_meshfile>
+      <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_CaMaFlood_runoff_r025_260212.nc</meshfile>
+    </stream_meshfile>
+    <stream_datafiles>
+      <file first_year="1940" last_year="2024">/glade/campaign/cgd/oce/projects/CFORCE/Runoff/CFORCE.v.0.1.runoff.%y.nc</file>
+    </stream_datafiles>
+    <stream_datavars>
+      <var>rofl Forr_rofl</var>
+      <var>rofi Forr_rofi</var>
+    </stream_datavars>
+    <stream_lev_dimname>null</stream_lev_dimname>
+    <stream_mapalgo>
+      <mapalgo>bilinear</mapalgo>
+    </stream_mapalgo>
+    <stream_vectors>null</stream_vectors>
+    <stream_year_align>$DROF_YR_ALIGN</stream_year_align>
+    <stream_year_first>$DROF_YR_START</stream_year_first>
+    <stream_year_last>$DROF_YR_END</stream_year_last>
+    <stream_offset>0</stream_offset>
+    <stream_tintalgo>
+      <tintalgo>upper</tintalgo>
+    </stream_tintalgo>
+    <stream_taxmode>
+      <taxmode>cycle</taxmode>
+    </stream_taxmode>
+    <stream_dtlimit>
+      <dtlimit>3.0</dtlimit>
+    </stream_dtlimit>
+    <stream_readmode>single</stream_readmode>
+  </stream_entry>
+
   <stream_entry name="rof.cplhist">
     <stream_meshfile>
       <meshfile>$ROF_DOMAIN_MESH</meshfile>

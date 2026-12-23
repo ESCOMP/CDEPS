@@ -133,6 +133,17 @@ DROF%RYF0304_JRA
    - streams: rof.ryf0304_jra
    - datamode: copyall
 
+DROF%CFORCE
+   - Liquid and solid runoff for use with DATM%CFORCE, 1940 through 2024, in
+     files with one record per day. River runoff (CaMa-Flood) and Greenland
+     liquid runoff (Mankoff et al., 2020) vary daily. Greenland solid discharge
+     (Schmidt et al., 2025) has one value per year. Antarctic calving and ice
+     shelf melt (Schmidt et al., 2025) are time means that are the same in
+     every year.
+   - drof_mode: CFORCE
+   - streams: rof.cforce
+   - datamode: copyall
+
 In addition, the following DATM specific CIME-CCS xml variables will appear in ``$CASEROOT/env_run.xml``:
 
 DROF_CPLHIST_CASE
@@ -158,14 +169,14 @@ DROF_CPLHIST_YR_ALIGN
      setup to span the same year range as the forcing data.
 
 DROF_YR_START
-   - starting year to loop data over (used by the interannual IAF, JRA and GLOFAS modes)
+   - starting year to loop data over (used by the interannual IAF, JRA, CFORCE and GLOFAS modes)
 
 DROF_YR_END
-   - ending year to loop data over (used by the interannual IAF, JRA and GLOFAS modes)
+   - ending year to loop data over (used by the interannual IAF, JRA, CFORCE and GLOFAS modes)
 
 DROF_YR_ALIGN
    - Simulation year corresponding to DROF_YR_START (used by the
-     interannual IAF, JRA and GLOFAS modes). A common usage is to set
+     interannual IAF, JRA, CFORCE and GLOFAS modes). A common usage is to set
      this to RUN_STARTDATE. With this setting, the forcing in the first
      year of the run will be the forcing of year DROF_YR_START. Setting
      DROF_YR_ALIGN=DROF_YR_START makes the forcing calendar the same as
