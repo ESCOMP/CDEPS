@@ -83,6 +83,9 @@
       <value datm_mode="CORE_IAF_JRA" >
         CORE_IAF_JRA.PREC,CORE_IAF_JRA.LWDN,CORE_IAF_JRA.SWDN,CORE_IAF_JRA.Q_10,CORE_IAF_JRA.SLP_,CORE_IAF_JRA.T_10,CORE_IAF_JRA.U_10,CORE_IAF_JRA.V_10
       </value>
+      <value datm_mode="CFORCE">
+        CFORCE.PREC,CFORCE.LWDN,CFORCE.SWDN,CFORCE.Q_10,CFORCE.SLP,CFORCE.T_10,CFORCE.U_10,CFORCE.V_10
+      </value>
       <value datm_mode="CORE2_IAF" model_grid="01col" >
         CORE2_IAF.NCEP.DENS.SOFS,CORE2_IAF.NCEP.PSLV.SOFS,CORE2_IAF.PREC.SOFS.DAILY,CORE2_IAF.LWDN.SOFS.DAILY,CORE2_IAF.SWDN.SOFS.DAILY,CORE2_IAF.SWUP.SOFS.DAILY,CORE2_IAF.SHUM.SOFS.6HOUR,CORE2_IAF.TBOT.SOFS.6HOUR,CORE2_IAF.U.SOFS.6HOUR,CORE2_IAF.V.SOFS.6HOUR,CORE2_IAF.CORE2.ArcFactor
       </value>
@@ -100,7 +103,7 @@
     <type>char</type>
     <category>datm</category>
     <group>datm_nml</group>
-    <valid_values>CLMNCEP,CORE2_NYF,CORE2_IAF,CORE_IAF_JRA,CORE_RYF6162_JRA,CORE_RYF8485_JRA,CORE_RYF9091_JRA,CORE_RYF0304_JRA,ERA5,SIMPLE,CPLHIST,1PT</valid_values>
+    <valid_values>CLMNCEP,CORE2_NYF,CORE2_IAF,CORE_IAF_JRA,CORE_RYF6162_JRA,CORE_RYF8485_JRA,CORE_RYF9091_JRA,CORE_RYF0304_JRA,CFORCE,ERA5,SIMPLE,CPLHIST,1PT</valid_values>
     <desc>
       general method that operates on the data.
       ----datamode = "CPLHIST"----
@@ -133,6 +136,8 @@
       JRA55 Repeat Year Forcing 1990-1991
       ----datamode = "CORE_RYF0304_JRA"----
       JRA55 Repeat Year Forcing 2003-2004
+      ----datamode = "CFORCE"----
+      ERA5 with bias corrections for forcing ocean and sea ice models
       ----datamode = "CLMNCEP"----
       In conjunction with NCEP climatological atmosphere data, provides the
       atmosphere forcing favored by the Land Model Working Group when
@@ -158,6 +163,9 @@
       </value>
       <value datm_mode="CORE_IAF_JRA">
         CORE_IAF_JRA
+      </value>
+      <value datm_mode="CFORCE">
+        CFORCE
       </value>
       <value datm_mode="ERA5">
         ERA5
