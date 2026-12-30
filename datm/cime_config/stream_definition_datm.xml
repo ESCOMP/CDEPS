@@ -3678,13 +3678,14 @@
   </stream_entry>
 
   <!-- ================================ -->
-  <!-- datm_mode CFORCE -->
+  <!-- datm_mode ERA5do -->
   <!-- ================================ -->
 
-  <!-- CFORCE has not been released yet. The files are read from the project space of its -->
-  <!-- developers until they are staged under DIN_LOC_ROOT. -->
+  <!-- ERA5do has not been released yet. The files are read from the project space of its -->
+  <!-- developers until they are staged under DIN_LOC_ROOT. The dataset was called CFORCE -->
+  <!-- during development, and the current file names still use that name. -->
 
-  <stream_entry name="CFORCE.PREC">
+  <stream_entry name="ERA5do.PREC">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3715,7 +3716,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.LWDN">
+  <stream_entry name="ERA5do.LWDN">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3746,7 +3747,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.SWDN">
+  <stream_entry name="ERA5do.SWDN">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3777,7 +3778,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.Q_10">
+  <stream_entry name="ERA5do.Q_10">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3808,7 +3809,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.SLP">
+  <stream_entry name="ERA5do.SLP">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3839,7 +3840,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.T_10">
+  <stream_entry name="ERA5do.T_10">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3870,7 +3871,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.U_10">
+  <stream_entry name="ERA5do.U_10">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>
@@ -3901,7 +3902,7 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <stream_entry name="CFORCE.V_10">
+  <stream_entry name="ERA5do.V_10">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_era5_260211.nc</meshfile>
     </stream_meshfile>

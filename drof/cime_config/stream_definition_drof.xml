@@ -633,9 +633,10 @@
     <stream_readmode>single</stream_readmode>
   </stream_entry>
 
-  <!-- CFORCE has not been released yet. The files are read from the directory of its -->
-  <!-- developers until they are staged under DIN_LOC_ROOT. -->
-  <stream_entry name="rof.cforce">
+  <!-- ERA5do has not been released yet. The files are read from the directory of its -->
+  <!-- developers until they are staged under DIN_LOC_ROOT. The dataset was called CFORCE -->
+  <!-- during development, and the current file names still use that name. -->
+  <stream_entry name="rof.era5do">
     <stream_meshfile>
       <meshfile>$DIN_LOC_ROOT/share/meshes/ESMF_mesh_CaMaFlood_runoff_r025_260212.nc</meshfile>
     </stream_meshfile>

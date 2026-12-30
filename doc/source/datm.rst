@@ -60,15 +60,15 @@ JRA55do (``datm_datamode_jra_mod.F90``)
     v1.6 forcing data. Note that `CORE_IAF_JRA` and `JRA55do` work exactly the
     same way.
 
-CFORCE (``datm_datamode_cforce_mod.F90``)
-  - Provides the CFORCE forcing for driving ocean and sea ice models. CFORCE
+ERA5do (``datm_datamode_era5do_mod.F90``)
+  - Provides the ERA5do forcing for driving ocean and sea ice models. ERA5do
     is the ERA5 reanalysis with bias corrections to the winds, air temperature,
     humidity, and downward shortwave and longwave radiation. Precipitation and
     sea level pressure are not corrected. The data are hourly, on the ERA5
     Gaussian grid (1280x640), and cover 1940 through 2024. The mode does the
     same calculations as `CORE_IAF_JRA`. It splits the total precipitation
     into rain and snow by the 10-m air temperature, because the split in ERA5
-    does not reflect the temperature corrections made in CFORCE.
+    does not reflect the temperature corrections made in ERA5do.
 
 ERA5 (``datm_datamode_era5_mod.F90``)
   - Fifth generation ECMWF atmospheric reanalysis of the global climate.
@@ -126,13 +126,13 @@ DATM%CORE_IAF_JRA
      CORE_IAF_JRA.V_10,CORE_IAF_JRA.CORE2.ArcFactor
    - datamode: CORE_IAF_JRA
 
-DATM%CFORCE
-   - CFORCE interannual forcing: ERA5 with bias corrections for ocean and sea
+DATM%ERA5do
+   - ERA5do interannual forcing: ERA5 with bias corrections for ocean and sea
      ice models (CESM C and G compsets)
-   - datm_mode: CFORCE
-   - streams: CFORCE.PREC,CFORCE.LWDN,CFORCE.SWDN,CFORCE.Q_10,CFORCE.SLP,
-     CFORCE.T_10,CFORCE.U_10,CFORCE.V_10
-   - datamode: CFORCE
+   - datm_mode: ERA5do
+   - streams: ERA5do.PREC,ERA5do.LWDN,ERA5do.SWDN,ERA5do.Q_10,ERA5do.SLP,
+     ERA5do.T_10,ERA5do.U_10,ERA5do.V_10
+   - datamode: ERA5do
 
 DATM%CLM_QIAN_WISO
    - QIAN atm input data with water isotopes (CESM I compsets)

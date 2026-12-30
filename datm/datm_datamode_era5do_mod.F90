@@ -1,6 +1,6 @@
-module datm_datamode_cforce_mod
+module datm_datamode_era5do_mod
 
-  ! CFORCE is a bias-corrected version of the ERA5 reanalysis for forcing ocean and
+  ! ERA5do is a bias-corrected version of the ERA5 reanalysis for forcing ocean and
   ! sea ice models. The streams must provide 10-m winds, temperature and humidity, sea
   ! level pressure, total precipitation, and downward shortwave and longwave radiation.
 
@@ -16,9 +16,9 @@ module datm_datamode_cforce_mod
   implicit none
   private
 
-  public  :: datm_datamode_cforce_advertise
-  public  :: datm_datamode_cforce_init_pointers
-  public  :: datm_datamode_cforce_advance
+  public  :: datm_datamode_era5do_advertise
+  public  :: datm_datamode_era5do_init_pointers
+  public  :: datm_datamode_era5do_advance
 
   ! export state pointers
   real(r8), pointer :: Sa_z(:)       => null()
@@ -69,7 +69,7 @@ module datm_datamode_cforce_mod
 contains
 !===============================================================================
 
-  subroutine datm_datamode_cforce_advertise(exportState, fldsexport, flds_scalar_name, rc)
+  subroutine datm_datamode_era5do_advertise(exportState, fldsexport, flds_scalar_name, rc)
 
     ! input/output variables
     type(ESMF_State)   , intent(inout) :: exportState
@@ -115,10 +115,10 @@ contains
        fldList => fldList%next
     enddo
 
-  end subroutine datm_datamode_cforce_advertise
+  end subroutine datm_datamode_era5do_advertise
 
   !===============================================================================
-  subroutine datm_datamode_cforce_init_pointers(exportState, sdat, rc)
+  subroutine datm_datamode_era5do_init_pointers(exportState, sdat, rc)
 
     ! input/output variables
     type(ESMF_State)       , intent(inout) :: exportState
@@ -130,7 +130,7 @@ contains
     integer           :: spatialDim         ! number of dimension in mesh
     integer           :: numOwnedElements   ! size of mesh
     real(r8), pointer :: ownedElemCoords(:) ! mesh lat and lons
-    character(len=*), parameter :: subname='(datm_datamode_cforce_init_pointers): '
+    character(len=*), parameter :: subname='(datm_datamode_era5do_init_pointers): '
     !-------------------------------------------------------------------------------
 
     rc = ESMF_SUCCESS
@@ -195,36 +195,36 @@ contains
 
     ! initialize stream pointers
     call shr_strdata_get_stream_pointer( sdat, 'Faxa_prec' , strm_Faxa_prec  , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Faxa_prec must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Faxa_prec must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Faxa_swdn' , strm_Faxa_swdn  , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Faxa_swdn must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Faxa_swdn must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Faxa_lwdn' , strm_Faxa_lwdn  , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Faxa_lwdn must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Faxa_lwdn must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Sa_pslv'   , strm_Sa_pslv    , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Sa_pslv must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Sa_pslv must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Sa_tbot'   , strm_Sa_tbot    , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Sa_tbot must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Sa_tbot must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Sa_u'      , strm_Sa_u       , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Sa_u must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Sa_u must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Sa_v'      , strm_Sa_v       , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Sa_v must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Sa_v must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
     call shr_strdata_get_stream_pointer( sdat, 'Sa_shum'   , strm_Sa_shum    , requirePointer=.true., &
-         errmsg=subname//'ERROR: strm_Sa_shum must be associated for cforce datamode', rc=rc)
+         errmsg=subname//'ERROR: strm_Sa_shum must be associated for ERA5do datamode', rc=rc)
     if (ChkErr(rc,__LINE__,u_FILE_u)) return
 
-  end subroutine datm_datamode_cforce_init_pointers
+  end subroutine datm_datamode_era5do_init_pointers
 
   !===============================================================================
-  subroutine datm_datamode_cforce_advance(rc)
+  subroutine datm_datamode_era5do_advance(rc)
 
-    ! CFORCE was developed and tested with the JRA mode, so the calculations below match that
+    ! ERA5do was developed and tested with the JRA mode, so the calculations below match that
     ! mode bit for bit. This is why some constants are single precision: adding _r8 to them
     ! changes answers.
 
@@ -263,7 +263,7 @@ contains
        Sa_dens(n) = Sa_pbot(n)/(rdair*Sa_tbot(n)*(1 + 0.608*Sa_shum(n)))
 
        ! Split total precipitation into rain and snow by the 10-m temperature. The ERA5 split
-       ! is not used because it does not reflect the temperature corrections made in CFORCE.
+       ! is not used because it does not reflect the temperature corrections made in ERA5do.
        Faxa_rainc(n) = 0.0_r8
        Faxa_snowc(n) = 0.0_r8
        if (Sa_tbot(n) < tKFrz ) then
@@ -285,6 +285,6 @@ contains
        Faxa_swnet(n) = strm_Faxa_swdn(n)*(1.0_r8 - avg_alb)
     enddo   ! lsize
 
-  end subroutine datm_datamode_cforce_advance
+  end subroutine datm_datamode_era5do_advance
 
-end module datm_datamode_cforce_mod
+end module datm_datamode_era5do_mod
