@@ -60,6 +60,7 @@
     <default_value>UNSET</default_value>
     <values match="last">
       <value compset="1850.*_DLND%SCPL" grid="l%0.9x1.25">$DIN_LOC_ROOT/lnd/dlnd7/CPLHIST_SNO/b.e21.B1850.f09_g17.CMIP6-piControl.001_c210324</value>
+      <value compset="1850.*_DLND%GCPL" grid="l%ne30np4.pg3">$DIN_LOC_ROOT/cplhist/cesm3_0/b.e30_alpha11d_landice.B1850_LTso.ne30_t233_wgx3.441/cpl/hist</value>
     </values>
     <group>run_component_dlnd</group>
     <file>env_run.xml</file>
@@ -71,6 +72,7 @@
     <default_value>UNSET</default_value>
     <values match="last">
       <value compset="1850.*_DLND%SCPL" grid="l%0.9x1.25">b.e21.B1850.f09_g17.CMIP6-piControl.001</value>
+      <value compset="1850.*_DLND%GCPL" grid="l%ne30np4.pg3">b.e30_alpha11d_landice.B1850_LTso.ne30_t233_wgx3.441</value>
     </values>
     <group>run_component_dlnd</group>
     <file>env_run.xml</file>
@@ -82,6 +84,7 @@
     <default_value>-999</default_value>
     <values match="last">
       <value compset="1850.*_DLND%SCPL" grid="l%0.9x1.25">1</value>
+      <value compset="1850.*_DLND%GCPL" grid="l%ne30np4.pg3">1</value>
     </values>
     <group>run_component_dlnd</group>
     <file>env_run.xml</file>
@@ -105,6 +108,7 @@
     <default_value>-999</default_value>
     <values match="last">
       <value compset="1850.*_DLND%SCPL" grid="l%0.9x1.25">1971</value>
+      <value compset="1850.*_DLND%GCPL" grid="l%ne30np4.pg3">2</value>
     </values>
     <group>run_component_dlnd</group>
     <file>env_run.xml</file>
@@ -116,6 +120,7 @@
     <default_value>-999</default_value>
     <values match="last">
       <value compset="1850.*_DLND%SCPL" grid="l%0.9x1.25">2000</value>
+      <value compset="1850.*_DLND%GCPL" grid="l%ne30np4.pg3">105</value>
     </values>
     <group>run_component_dlnd</group>
     <file>env_run.xml</file>
